@@ -1,16 +1,25 @@
 header {
   display: flex;
+  position: sticky;
+  top: 0;
+  z-index: 100;
   justify-content: space-between;
   max-width: 1000px;
   margin: 0 auto;
   margin-top: 50px;
   align-items: center;
   padding: 15px;
+  background-color: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(10px);
   font-family: "Inter", sans-serif;
   font-weight: 100;
   border-bottom: 0.5px solid #606060;
 }
 
+a {
+  text-decoration: none;
+  color: white;
+}
 .logo {
   font-family: "Anton", sans-serif;
   font-size: 24px;
@@ -31,9 +40,10 @@ header ul {
 
 header ul li {
   font-size: 14px;
+  cursor: pointer;
 }
 
-header ul li:last-child {
+header ul a:last-child {
   border: 0.5px solid #606060;
   padding: 10px 30px;
   border-radius: 12px;
@@ -54,6 +64,7 @@ header ul li:last-child {
   flex-direction: row;
   margin-top: 200px;
   justify-content: space-between;
+  position: relative;
 }
 
 .hero h1 {
@@ -110,6 +121,17 @@ header ul li:last-child {
   color: #909090;
 }
 
+.phrase {
+  font-family: "Inter", sans-serif;
+  font-size: 14px;
+  width: 50%;
+  position: absolute;
+  font-weight: 100;
+  text-align: center;
+  top: 100px;
+  left: 80px;
+}
+
 @media screen and (max-width: 768px) {
   header ul li {
     display: none;
@@ -136,5 +158,11 @@ header ul li:last-child {
   .features {
     flex-direction: column;
     margin-top: 100px;
+  }
+  .phrase {
+    left: 0;
+    right: 0;
+    margin: 0 auto;
+    font-size: 10px;
   }
 }

@@ -32,12 +32,13 @@ export default function Header() {
   const artsChars = "Arts".split("");
   return (
     <header>
-      <motion.h2
+      <motion.a
         className="logo"
         variants={logoVariants}
         initial="initial"
         whileHover="hover"
         style={{ cursor: "pointer" }}
+        href="/"
       >
         <span style={{ display: "inline-block" }}>
           {webChars.map((char, index) => (
@@ -62,14 +63,22 @@ export default function Header() {
             </motion.span>
           ))}
         </span>
-      </motion.h2>
+      </motion.a>
       <nav>
         <ul>
-          <li>Clients</li>
-          <li>Careers</li>
-          <motion.li whileHover={{ scale: 1.1 }} whileTap={{ scale: 0.95 }}>
-            Contact
-          </motion.li>
+          <a>
+            <li>Clients</li>
+          </a>
+          <a>
+            <li>Careers</li>
+          </a>
+          <motion.a
+            whileHover={{ scale: 1.1 }}
+            whileTap={{ scale: 0.95 }}
+            href="#contact"
+          >
+            <li>Contact</li>
+          </motion.a>
         </ul>
       </nav>
     </header>
