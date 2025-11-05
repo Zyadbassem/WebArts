@@ -1,4 +1,4 @@
-import { OrbitControls, Center, Html } from "@react-three/drei";
+import { Center } from "@react-three/drei";
 import { Canvas, useFrame } from "@react-three/fiber";
 import Laptop from "./Laptop";
 import { useRef } from "react";
@@ -54,8 +54,8 @@ const laptops = [
 function GroupAnimator({ groupRef }: { groupRef: RefObject<Group> }) {
   useFrame((_, delta) => {
     if (groupRef.current) {
-      // Rotate 0.3 radians per second
-      groupRef.current.rotation.y += delta * 0.1;
+      // Rotate 0.05 radians per second on the x-axis
+      groupRef.current.rotation.y += delta * 0.05;
     }
   });
   return null;
@@ -83,6 +83,33 @@ export default function FirstWorld() {
         </group>
       </Center>
       <GroupAnimator groupRef={laptopsRef} />
+      <CameraAnimator />
     </Canvas>
   );
+}
+function CameraAnimator() {
+  const vec = new Object3D();
+  const initialY = useRef<number | null>(null);
+
+  useFrame((state) => {
+    if (initialY.current === null) {
+      initialY.current = state.camera.position.y;
+    }
+
+    state.camera.lookAt(0, 0, 0);
+    const maxOffset = 1.5;
+    const targetY = initialY.current + state.mouse.y * 0.5;
+    const clampedY = Math.max(
+      initialY.current - maxOffset,
+      Math.min(initialY.current + maxOffset, targetY)
+    );
+
+    vec.position.set(
+      state.camera.position.x,
+      clampedY,
+      state.camera.position.z
+    );
+    state.camera.position.lerp(vec.position, 0.01);
+  });
+  return null;
 }

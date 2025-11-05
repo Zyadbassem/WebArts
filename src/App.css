@@ -16,15 +16,12 @@ header {
   border-bottom: 0.5px solid #606060;
 }
 
-a {
-  text-decoration: none;
-  color: white;
-}
 .logo {
   font-family: "Anton", sans-serif;
   font-size: 24px;
   display: flex;
   flex-direction: column;
+  text-decoration: none;
 }
 
 .logo span {
@@ -38,7 +35,9 @@ header ul {
   gap: 38px;
 }
 
-header ul li {
+header ul a {
+  text-decoration: none;
+  color: white;
   font-size: 14px;
   cursor: pointer;
 }
@@ -50,11 +49,12 @@ header ul a:last-child {
 }
 
 .hero,
-.features {
+.features,
+.bar {
   max-width: 1000px;
   padding: 15px;
   margin: 0 auto;
-  margin-top: 130px;
+  margin-top: 100px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -62,7 +62,7 @@ header ul a:last-child {
 
 .features {
   flex-direction: row;
-  margin-top: 200px;
+  margin-top: 100px;
   justify-content: space-between;
   position: relative;
 }
@@ -95,6 +95,24 @@ header ul a:last-child {
   font-weight: 100;
   margin-top: 100px;
   cursor: pointer;
+}
+
+.bar {
+  margin-top: 150px;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+}
+
+.bar i {
+  color: #7e7e7e;
+  transition: 0.1s;
+  font-size: 50px;
+}
+
+.bar i:hover {
+  color: white;
 }
 
 .promotion-box {
@@ -164,5 +182,13 @@ header ul a:last-child {
     right: 0;
     margin: 0 auto;
     font-size: 10px;
+  }
+
+  .bar {
+    margin-top: 50px;
+  }
+
+  .features {
+    margin-top: 50px;
   }
 }

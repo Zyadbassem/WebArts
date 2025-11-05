@@ -1,16 +1,14 @@
 import { motion } from "motion/react";
 
-// variants for the parent H2
 const logoVariants = {
   initial: {},
   hover: {
     transition: {
-      staggerChildren: 0.08, // Stagger the children's "hover" animation
+      staggerChildren: 0.08,
     },
   },
 };
 
-// Variants for each character SPAN
 const charVariants = {
   initial: {
     color: "#FFFFFF",
