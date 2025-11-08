@@ -1,4 +1,5 @@
 import { useState } from "react";
+import MacPageHeader from "./MacPageHeader";
 
 export default function Contact({ setIsShown }: { setIsShown: Function }) {
   const [formData, setFormData] = useState({
@@ -18,22 +19,13 @@ export default function Contact({ setIsShown }: { setIsShown: Function }) {
     }));
   };
 
-  const handleClose = () => {
-    console.log("clicked");
-    setIsShown({
-      contact: false,
-      projects: false,
-      folder: false,
-    });
-  };
-
   const handleSend = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const { name, email, subject, message } = formData;
     if (name && email && subject && message) {
       const myMail = "web.arts.00@gmail.com";
       const subjectEnoded = encodeURIComponent(
-        `Message from ${name} via Computer App and ${subject}`
+        `Message from ${name} via Computer App Subject:  ${subject}`
       );
       const body = encodeURIComponent(
         `Sender Name: ${name}\n` +
@@ -62,11 +54,7 @@ export default function Contact({ setIsShown }: { setIsShown: Function }) {
 
   return (
     <section className="contact">
-      <div className="contact-header">
-        <div className="close-btn" onClick={handleClose}></div>
-        <div className="close-btn" onClick={handleClose}></div>
-        <div className="close-btn" onClick={handleClose}></div>
-      </div>
+      <MacPageHeader setIsShown={setIsShown} />
       <form className="contact-form" onSubmit={handleSend}>
         <div className="input-section">
           <span>Name: </span>

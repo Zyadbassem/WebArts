@@ -1,5 +1,6 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Contact from "./Contact";
+import Projects from "./Projects";
 
 export default function Computer() {
   const [isShown, setIsShown] = useState({
@@ -22,8 +23,17 @@ export default function Computer() {
     console.log("clicked");
   };
 
-  const date = new Date();
-  const formatted = formatCustomTime(date);
+  const [currentTime, setCurrentTime] = useState(new Date());
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setCurrentTime(new Date());
+    }, 1000);
+    return () => clearInterval(timer);
+  }, []);
+
+  const formattedTime = formatCustomTime(currentTime);
+
   return (
     <div className="container">
       <div className="iMac">
@@ -40,7 +50,7 @@ export default function Computer() {
                   <li>go</li>
                 </ul>
               </section>
-              <span className="time">{formatted}</span>
+              <span className="time">{formattedTime}</span>
             </div>
             <div className="apps">
               <div className="app" id="contact" onClick={handleClick}>
@@ -59,6 +69,7 @@ export default function Computer() {
 
             {/* PopUps */}
             {isShown.contact && <Contact setIsShown={setIsShown} />}
+            {isShown.projects && <Projects setIsShown={setIsShown} />}
           </div>
           <div className="logo">
             <i className="fa-brands fa-apple"></i>
