@@ -87,7 +87,7 @@ export default function FirstWorld() {
     </Canvas>
   );
 }
-function CameraAnimator() {
+export function CameraAnimator() {
   const vec = new Object3D();
   const initialY = useRef<number | null>(null);
 
@@ -97,8 +97,8 @@ function CameraAnimator() {
     }
 
     state.camera.lookAt(0, 0, 0);
-    const maxOffset = 1.5;
-    const targetY = initialY.current + state.mouse.y * 0.5;
+    const maxOffset = 0.5;
+    const targetY = initialY.current + state.mouse.y * 0.3;
     const clampedY = Math.max(
       initialY.current - maxOffset,
       Math.min(initialY.current + maxOffset, targetY)

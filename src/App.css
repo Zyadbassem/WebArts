@@ -58,11 +58,12 @@ header ul a:last-child {
   display: flex;
   flex-direction: column;
   align-items: center;
+  min-height: 25vh;
 }
 
 .features {
   flex-direction: row;
-  margin-top: 100px;
+  margin-top: 50px;
   justify-content: space-between;
   position: relative;
 }
@@ -150,11 +151,231 @@ header ul a:last-child {
   left: 80px;
 }
 
+.container {
+  max-width: 1000px;
+  margin: 100px auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+}
+
+.iMac .body {
+  height: 480px;
+  background: #ddd;
+  border-radius: 5px;
+  overflow: hidden;
+  position: relative;
+  min-width: 700px;
+  box-shadow: inset 0px -2px 0px #909090;
+}
+
+.iMac .body .screen {
+  height: 430px;
+  border: 10px solid #000;
+  background-image: url("/laptopScreen/mac_wallpaper.jpg");
+  background-size: cover;
+  overflow: hidden;
+  border-radius: 5px 5px 0px 0px;
+  cursor: url("/others/arrowhead.png"), auto;
+  font-family: "Roboto", sans-serif;
+  position: relative;
+}
+
+.screen .screen-header {
+  background-color: rgb(0, 0, 0);
+  display: flex;
+  padding: 3px;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.screen .screen-header .time {
+  font-size: 12px;
+}
+
+.screen-header .right-div,
+.screen-header .right-div ul {
+  display: flex;
+  list-style: none;
+  align-items: center;
+  gap: 8px;
+}
+
+.screen-header .right-div span {
+  font-size: 12px;
+}
+
+.screen-header .right-div ul li {
+  font-size: 10px;
+  font-weight: 400;
+}
+
+.screen-header .right-div {
+  gap: 10px;
+}
+
+.apps {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  max-width: 200px;
+  margin-left: auto;
+  margin-top: 20px;
+  gap: 20px;
+}
+
+.app {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: fit-content;
+  padding: 1px;
+  cursor: url("/others/pointer.svg"), pointer;
+  transition: 0.1s;
+  border: 0.1px solid transparent;
+}
+
+.app:hover {
+  border: 0.1px solid #606060;
+  background-color: #3838383a;
+}
+
+.app span {
+  font-size: 12px;
+}
+
+.app i {
+  color: #75aef4;
+  font-size: 30px;
+}
+
+.contact {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 20px;
+  width: 50%;
+  position: absolute;
+  top: 50px;
+  right: 50px;
+  height: 300px;
+  background-color: #201e1d;
+  border-radius: 10px;
+}
+
+.contact-header {
+  width: 100%;
+  height: 15px;
+  border-radius: 5px 5px 0px 0px;
+  background-color: #373633;
+  display: flex;
+  padding: 5px;
+  align-items: center;
+  gap: 5px;
+}
+
+.contact-header .close-btn {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: rgb(255, 59, 59);
+  cursor: pointer;
+}
+
+.close-btn:nth-child(2) {
+  background-color: #fdbc2c;
+}
+
+.close-btn:last-child {
+  background-color: #28c840;
+}
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: start;
+  width: 100%;
+  padding: 10px;
+
+  gap: 10px;
+}
+
+.input-section span {
+  color: #9a9998;
+  font-size: 13px;
+}
+
+.input-section {
+  display: flex;
+  gap: 5px;
+  border-bottom: 1px solid #373633;
+  width: 100%;
+  align-items: center;
+}
+
+input,
+textarea {
+  padding: 3px;
+  width: 100%;
+  background-color: transparent;
+  color: #fff;
+  outline: none;
+  border: 0;
+  flex: 1;
+}
+
+textarea {
+  border: 0;
+  outline: none;
+  resize: none;
+}
+
+.contact-form button {
+  color: #373633;
+  background: transparent;
+  margin-left: auto;
+  border: 0;
+  padding: 5px 15px;
+  border-radius: 5px;
+  margin-top: 0px;
+  cursor: url("/others/pointer.svg"), pointer;
+}
+
+.contact-form h1 {
+  color: #000;
+}
+
+.iMac .body .logo {
+  width: 16px;
+  height: 16px;
+  margin: 15px auto 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.iMac .body .logo i {
+  color: #000;
+}
+
+.iMac .stand {
+  width: 100px;
+  height: 50px;
+  background: #aeaeae;
+  border: 20px solid #000000;
+  border-top: 0;
+  border-bottom: 20px solid #c5c5c5;
+  border-radius: 5px;
+  box-shadow: 0px 4px 0px -2px #909090;
+  margin: 0 auto;
+}
+
 @media screen and (max-width: 768px) {
-  header ul li {
+  header ul a {
     display: none;
   }
-  header ul li:last-child {
+  header ul a:last-child {
     display: flex;
     justify-content: space-between;
   }
