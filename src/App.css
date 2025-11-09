@@ -167,7 +167,7 @@ header ul a:last-child {
   border-radius: 5px;
   overflow: hidden;
   position: relative;
-  min-width: 700px;
+  width: 700px;
   box-shadow: inset 0px -2px 0px #909090;
 }
 
@@ -398,6 +398,20 @@ textarea {
   color: #000;
 }
 
+.folder {
+  top: 0;
+  right: 0;
+  left: 0;
+  bottom: 0;
+  margin: auto;
+}
+
+.folder-title {
+  margin: 20px auto;
+  text-align: center;
+  font-family: "Anton", sans-serif;
+}
+
 .iMac .body .logo {
   width: 16px;
   height: 16px;
@@ -463,5 +477,33 @@ textarea {
 
   .features {
     margin-top: 50px;
+  }
+
+  .iMac .body {
+    width: 350px;
+    height: 250px;
+  }
+
+  .contact {
+    margin-top: 20px;
+    width: 90%;
+    position: absolute;
+    top: 0;
+    right: 0;
+    left: 0;
+    bottom: 0;
+    right: 50px;
+    height: 200px;
+    overflow: scroll;
+  }
+
+  .folder {
+    top: 0;
+    right: 0;
+    left: 0;
+    bottom: 0;
+  }
+  .folder-title {
+    display: none;
   }
 }

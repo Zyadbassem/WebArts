@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import Contact from "./Contact";
 import Projects from "./Projects";
+import FolderPage from "./FolderPage";
 
 export default function Computer() {
   const [isShown, setIsShown] = useState({
@@ -70,6 +71,7 @@ export default function Computer() {
             {/* PopUps */}
             {isShown.contact && <Contact setIsShown={setIsShown} />}
             {isShown.projects && <Projects setIsShown={setIsShown} />}
+            {isShown.folder && <FolderPage setIsShown={setIsShown} />}
           </div>
           <div className="logo">
             <i className="fa-brands fa-apple"></i>
