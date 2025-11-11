@@ -75,7 +75,7 @@ export default function Header() {
             whileTap={{ scale: 0.95 }}
             href="#contact"
           >
-            <li>Contact</li>
+            <li className="header-btn">Contact</li>
           </motion.a>
         </ul>
       </nav>

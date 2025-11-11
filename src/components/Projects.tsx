@@ -1,5 +1,5 @@
 import MacPageHeader from "./MacPageHeader";
-import Project from "./project";
+import Project from "./ProjectBox";
 
 export default function Projects({ setIsShown }: { setIsShown: Function }) {
   return (

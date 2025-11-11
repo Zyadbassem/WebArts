@@ -1,7 +1,9 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import Contact from "./Contact";
 import Projects from "./Projects";
 import FolderPage from "./FolderPage";
+import { motion } from "motion/react";
+import Time from "./Helpers/Time";
 
 export default function Computer() {
   const [isShown, setIsShown] = useState({
@@ -24,20 +26,15 @@ export default function Computer() {
     console.log("clicked");
   };
 
-  const [currentTime, setCurrentTime] = useState(new Date());
-
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setCurrentTime(new Date());
-    }, 1000);
-    return () => clearInterval(timer);
-  }, []);
-
-  const formattedTime = formatCustomTime(currentTime);
-
   return (
     <div className="container">
-      <div className="iMac">
+      <motion.div
+        className="iMac"
+        initial={{ opacity: 0, x: -20 }}
+        whileInView={{ opacity: 1, x: 0 }}
+        transition={{ duration: 1 }}
+        viewport={{ once: true }}
+      >
         <div className="body">
           <div className="screen">
             <div className="screen-header">
@@ -51,7 +48,7 @@ export default function Computer() {
                   <li>go</li>
                 </ul>
               </section>
-              <span className="time">{formattedTime}</span>
+              <Time isDate={true} styleClass="time" styleSheet={{}} />
             </div>
             <div className="apps">
               <div className="app" id="contact" onClick={handleClick}>
@@ -78,40 +75,7 @@ export default function Computer() {
           </div>
         </div>
         <div className="stand"></div>
-      </div>
+      </motion.div>
     </div>
   );
-}
-
-function formatCustomTime(date: Date) {
-  // 1. Get Day of the Week (e.g., 'Thu')
-  const dayOfWeek = date.toLocaleDateString("en-US", {
-    weekday: "short",
-  });
-
-  // 2. Get Day of the Month (e.g., '6')
-  const dayOfMonth = date.toLocaleDateString("en-US", {
-    day: "numeric",
-  });
-
-  // 3. Get Month (e.g., 'Nov')
-  const month = date.toLocaleDateString("en-US", {
-    month: "short",
-  });
-
-  // 4. Get Time (e.g., '1:41 PM') and reformat
-  const time = date.toLocaleTimeString("en-US", {
-    hour: "numeric",
-    minute: "2-digit",
-    hour12: true,
-  });
-
-  // Convert 'PM'/'AM' to lowercase ('pm'/'am')
-  const formattedTime = time
-    .replace(" AM", "am")
-    .replace(" PM", "pm")
-    .replace(" ", "");
-
-  // 5. Combine all parts
-  return `${dayOfWeek} ${dayOfMonth} ${month} ${formattedTime}`;
 }

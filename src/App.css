@@ -12,7 +12,7 @@ header {
   background-color: rgba(0, 0, 0, 0.5);
   backdrop-filter: blur(10px);
   font-family: "Inter", sans-serif;
-  font-weight: 100;
+  font-weight: 200;
   border-bottom: 0.5px solid #606060;
 }
 
@@ -46,6 +46,15 @@ header ul a:last-child {
   border: 0.5px solid #606060;
   padding: 10px 30px;
   border-radius: 12px;
+  background-color: white;
+  color: black;
+}
+
+.header-btn {
+  color: black;
+  font-weight: normal;
+  font-family: "Inter", sans-serif;
+  font-size: 14px;
 }
 
 .hero,
@@ -435,6 +444,33 @@ textarea {
   border-radius: 5px;
   box-shadow: 0px 4px 0px -2px #909090;
   margin: 0 auto;
+}
+
+.selection-section h1 {
+  letter-spacing: 7px;
+  font-size: 70px;
+}
+
+.mock-up-section {
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+}
+
+.mock-up-text {
+  max-width: 280px;
+}
+
+.mock-up-text h2 {
+  font-family: "Anton", sans-serif;
+  font-size: 40px;
+}
+
+.mock-up-text p {
+  font-size: 13px;
+  font-family: "Inter", sans-serif;
+  font-weight: 100;
 }
 
 @media screen and (max-width: 768px) {

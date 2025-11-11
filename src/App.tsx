@@ -4,6 +4,7 @@ import Computer from "./components/Computer";
 import Features from "./components/Features";
 import Header from "./components/Header";
 import Hero from "./components/Hero";
+import SelectionSection from "./components/SelectionSection";
 
 function App() {
   return (
@@ -13,6 +14,7 @@ function App() {
       <Bar />
       <Features />
       <Computer />
+      <SelectionSection />
     </>
   );
 }
