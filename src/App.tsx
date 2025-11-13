@@ -5,6 +5,7 @@ import Features from "./components/Features";
 import Header from "./components/Header";
 import Hero from "./components/Hero";
 import SelectionSection from "./components/SelectionSection";
+import Pricing from "./components/Pricing";
 
 function App() {
   return (
@@ -15,6 +16,7 @@ function App() {
       <Features />
       <Computer />
       <SelectionSection />
+      <Pricing />
     </>
   );
 }

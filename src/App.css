@@ -547,4 +547,8 @@ textarea {
     flex-direction: column;
     gap: 50px;
   }
+
+  .reversed {
+    flex-direction: column-reverse;
+  }
 }
