@@ -542,4 +542,9 @@ textarea {
   .folder-title {
     display: none;
   }
+
+  .mock-up-section {
+    flex-direction: column;
+    gap: 50px;
+  }
 }

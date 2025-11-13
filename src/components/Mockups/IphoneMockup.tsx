@@ -1,4 +1,6 @@
 import Time from "../Helpers/Time";
+import StoreItem from "../StoreItem";
+import { motion } from "motion/react";
 
 const styles = {
   iphoneMockup: {
@@ -10,6 +12,7 @@ const styles = {
     boxShadow: "inset 0 0 0 2px rgb(0, 0, 0), 0 0 40px rgb(142, 142, 142)",
     boxSizing: "border-box",
     flexShrink: 0,
+    color: "#000",
   },
   iphoneScreen: {
     width: "100%",
@@ -26,17 +29,14 @@ const styles = {
     flexGrow: 1,
     width: "100%",
     height: "100%",
-    overflow: "auto",
+    overflow: "hidden",
     position: "relative",
     zIndex: 1,
     borderRadius: "30px", // Match parent's border radius
     boxSizing: "border-box", // Added for consistency
-    // --- Added Image to Screen ---
-    backgroundImage: "url(./laptopScreen/shopify-example.jpg)",
-    backgroundSize: "cover",
-    backgroundPosition: "0px 30px",
-    backgroundRepeat: "no-repeat",
+    padding: "10px",
     backgroundColor: "#fff",
+    overFlow: "hidden",
   },
   dynamicIsland: {
     position: "absolute",
@@ -85,7 +85,6 @@ const styles = {
   screenHeader: {
     width: "100%",
     height: "20px",
-    marginTop: "12px",
     display: "flex",
     justifyContent: "space-between",
     alignItems: "center",
@@ -103,11 +102,36 @@ const styles = {
     gap: "10px",
     color: "#000",
   },
+  storeHeader: {
+    padding: "8px 10px",
+    marginTop: "10px",
+    display: "flex",
+    justifyContent: "space-between",
+    alignItems: "center",
+    borderBottom: "1px solid #000",
+  },
+  storeHeaderLogo: {
+    fontFamily: '"Inter", sans-serif',
+    fontWeight: "200",
+    fontSize: "15px",
+    color: "#000",
+  },
+  storeHeaderSection: {
+    display: "flex",
+    alignItems: "center",
+    gap: "10px",
+  },
 } as const;
 
 const iPhoneMockup = () => {
   return (
-    <div style={styles.iphoneMockup}>
+    <motion.div
+      style={styles.iphoneMockup}
+      whileHover={{
+        boxShadow: "inset 0 0 0 2px rgb(0, 0, 0), 0 0 40px rgb(255, 195, 29)",
+      }}
+      transition={{ duration: 0.5 }}
+    >
       {/* Optional side buttons */}
       <div style={styles.powerButton}></div>
       {/* Combine base and modifier styles for volume buttons */}
@@ -135,9 +159,75 @@ const iPhoneMockup = () => {
               ></i>
             </section>
           </div>
+          <div style={styles.storeHeader}>
+            <h3 style={styles.storeHeaderLogo}>WebArts store</h3>
+            <section style={styles.storeHeaderSection}>
+              <i
+                className="fa-solid fa-magnifying-glass"
+                style={{ color: "#000" }}
+              ></i>
+              <i
+                className="fa-solid fa-cart-shopping"
+                style={{ color: "#000" }}
+              ></i>
+            </section>
+          </div>
+          <div>
+            <section
+              style={{
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "space-between",
+                margin: "10px 0",
+                overflow: "hidden",
+              }}
+            >
+              <span style={{ color: "#000", fontSize: "10px" }}>ALL</span>
+              <span style={{ color: "#000", fontSize: "10px" }}>T-SHIRTS</span>
+              <span style={{ color: "#000", fontSize: "10px" }}>
+                POLO SHIRTS
+              </span>
+              <span style={{ color: "#000", fontSize: "10px" }}>SHIRTS</span>
+              <span style={{ color: "#000", fontSize: "10px" }}>TROUSERS</span>
+            </section>
+            <section
+              style={{
+                display: "grid",
+                gridTemplateColumns: "repeat(2, 1fr)",
+                gap: "10px",
+                overflow: "hidden",
+              }}
+            >
+              <StoreItem
+                image="./laptopScreen/item-example.jpg"
+                title="Leather Jacket"
+                price="2200"
+              />
+              <StoreItem
+                image="./laptopScreen/item-example2.jpg"
+                title="QUARTER ZIP"
+                price="1650"
+              />
+              <StoreItem
+                image="./laptopScreen/item-example3.jpg"
+                title="FIT JEANS"
+                price="1200"
+              />
+              <StoreItem
+                image="./laptopScreen/item-example4.jpg"
+                title="BLACK HOODIE"
+                price="800"
+              />
+              <StoreItem
+                image="./laptopScreen/item-example5.jpg"
+                title="BASIC HOODIE"
+                price="1000"
+              />
+            </section>
+          </div>
         </div>
       </div>
-    </div>
+    </motion.div>
   );
 };
 
