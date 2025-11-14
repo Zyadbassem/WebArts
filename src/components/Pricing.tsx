@@ -1,3 +1,5 @@
+/** @jsxImportSource @emotion/react */
+
 import Regular from "./Regular";
 import Pro from "./Pro";
 
@@ -7,12 +9,18 @@ export default function Pricing() {
       <h1>Pricing</h1>
       <section
         className="pricing-section"
-        style={{
+        css={{
           margin: "80px 0",
           display: "flex",
           width: "100%",
           alignItems: "center",
           justifyContent: "space-around",
+          "@media (max-width: 600px)": {
+            flexDirection: "column",
+            alignItems: "center",
+            justifyContent: "center",
+            gap: "20px",
+          },
         }}
       >
         <Regular />

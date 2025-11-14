@@ -25,13 +25,16 @@ export default function Hero() {
         delivering exceptional value means you get a powerful, tailored digital
         product that drives results and a trusted partner every step of the way
       </motion.p>
-      <motion.span
+      <motion.a
         whileHover={{ scale: 1.1 }}
         whileTap={{ scale: 0.95 }}
         className="btn"
+        href="https://wa.me/1554584095?text=I%27m%20interested%20in%20your%20services"
+        style={{ textDecoration: "none" }}
+        target="_blank"
       >
         Get in touch
-      </motion.span>
+      </motion.a>
     </section>
   );
 }

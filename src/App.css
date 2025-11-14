@@ -126,7 +126,6 @@ header ul a:last-child {
 }
 
 .promotion-box {
-  background-color: #3838387b;
   width: 253px;
   height: 200px;
   border-radius: 15px;
@@ -146,7 +145,7 @@ header ul a:last-child {
   font-family: "Inter", sans-serif;
   font-size: 24px;
   font-weight: 100;
-  color: #909090;
+  color: #c7c7c7;
 }
 
 .phrase {

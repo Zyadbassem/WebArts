@@ -130,7 +130,10 @@ const iPhoneMockup = () => {
       whileHover={{
         boxShadow: "inset 0 0 0 2px rgb(0, 0, 0), 0 0 40px rgb(255, 195, 29)",
       }}
+      initial={{ scale: 0.3 }}
+      whileInView={{ scale: 1 }}
       transition={{ duration: 0.5 }}
+      viewport={{ once: true }}
     >
       {/* Optional side buttons */}
       <div style={styles.powerButton}></div>

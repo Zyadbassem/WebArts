@@ -137,7 +137,10 @@ const MacbookMockup = () => {
       whileHover={{
         boxShadow: "inset 0 0 0 2px rgb(0, 0, 0), 0 0 40px rgb(29, 180, 255)",
       }}
+      initial={{ scale: 0.3 }}
+      whileInView={{ scale: 1 }}
       transition={{ duration: 0.5 }}
+      viewport={{ once: true }}
     >
       <div
         css={{

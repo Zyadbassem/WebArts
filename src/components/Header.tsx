@@ -64,16 +64,13 @@ export default function Header() {
       </motion.a>
       <nav>
         <ul>
-          <a>
-            <li>Clients</li>
-          </a>
-          <a>
-            <li>Careers</li>
+          <a href="#pricing">
+            <li>Pricing</li>
           </a>
           <motion.a
             whileHover={{ scale: 1.1 }}
             whileTap={{ scale: 0.95 }}
-            href="#contact"
+            href="#contact-section"
           >
             <li className="header-btn">Contact</li>
           </motion.a>

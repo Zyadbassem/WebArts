@@ -1,3 +1,5 @@
+/** @jsxImportSource @emotion/react */
+
 import { motion } from "motion/react";
 import { useState } from "react";
 import { useForm, ValidationError } from "@formspree/react";
@@ -17,16 +19,22 @@ export default function ContactSection() {
   return (
     <div
       className="hero"
-      style={{
+      css={{
         flexDirection: "row",
         justifyContent: "space-evenly",
         marginTop: "150px",
         marginBottom: "150px",
         alignItems: "start",
+        "@media (max-width: 600px)": {
+          flexDirection: "column",
+          alignItems: "center",
+          justifyContent: "center",
+        },
       }}
+      id="contact-section"
     >
       <h2
-        style={{
+        css={{
           fontFamily: '"Anton", sans-serif',
           fontSize: "40px",
           maxWidth: "300px",
@@ -44,7 +52,7 @@ export default function ContactSection() {
         onSubmit={handling}
       >
         <input
-          style={{
+          css={{
             borderBottom: "1px solid #575757",
             padding: "4px 10px",
             color: "575757",
@@ -52,6 +60,10 @@ export default function ContactSection() {
             fontFamily: '"Inter", sans-serif',
             fontWeight: "100",
             margin: "10px",
+            "@media (max-width: 600px)": {
+              padding: "4px",
+              margin: "10px 0",
+            },
           }}
           placeholder="Name"
           value={name}
@@ -61,7 +73,7 @@ export default function ContactSection() {
         />
         <ValidationError prefix="Name" field="name" errors={state.errors} />
         <input
-          style={{
+          css={{
             borderBottom: "1px solid #575757",
             padding: "4px 10px",
             color: "575757",
@@ -69,6 +81,10 @@ export default function ContactSection() {
             fontFamily: '"Inter", sans-serif',
             fontWeight: "100",
             margin: "10px",
+            "@media (max-width: 600px)": {
+              padding: "4px",
+              margin: "10px 0",
+            },
           }}
           placeholder="Email"
           value={email}
@@ -78,14 +94,17 @@ export default function ContactSection() {
         />
         <ValidationError prefix="Email" field="email" errors={state.errors} />
         <textarea
-          style={{
+          css={{
             padding: "4px 10px",
             color: "575757",
             fontSize: "20px",
             fontFamily: '"Inter", sans-serif',
             fontWeight: "100",
             margin: "10px",
-            height: "300px",
+            "@media (max-width: 600px)": {
+              padding: "4px",
+              margin: "10px 0",
+            },
           }}
           placeholder="Message"
           value={message}

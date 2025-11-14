@@ -13,10 +13,24 @@ export default function Regular() {
       animate={{
         backgroundPosition: ["0% 50%", "100% 50%", "0% 50%"],
       }}
+      initial={{ x: -20, opacity: 0.2 }}
+      whileInView={{ x: 0, opacity: 1 }}
+      viewport={{ once: true }}
       transition={{
-        duration: 53,
-        ease: "linear",
-        repeat: Infinity,
+        backgroundPosition: {
+          duration: 15,
+          ease: "linear",
+          repeat: Infinity,
+        },
+        // Settings for the 'scale' animation
+        scale: {
+          duration: 1,
+          ease: "linear",
+        },
+        opacity: {
+          duration: 1,
+          ease: "linear",
+        },
       }}
     >
       <div
@@ -88,7 +102,7 @@ export default function Regular() {
             }}
           >
             <i className="fa-solid fa-check"></i>
-            <span>User Guid</span>
+            <span>User Guide</span>
           </li>
           <li
             style={{
@@ -148,7 +162,7 @@ export default function Regular() {
             border: "1px solid white",
             textDecoration: "none",
           }}
-          href="https://www.google.com"
+          href="https://wa.me/1554584095?text=I%27m%20inquiring%20about%20your%20regular%20offer"
           target="_blank"
         >
           Get This Offer

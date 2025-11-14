@@ -36,15 +36,8 @@ export default function Footer() {
           transform your vision into a captivating online reality.
         </p>
         <div className="social-icons">
-          <a href="https://www.facebook.com" target="_blank">
-            <i
-              className="fa-brands fa-facebook-f"
-              style={{ color: "#fff", fontSize: "20px", margin: "5px" }}
-            ></i>
-          </a>
-
           <a
-            href="https://www.instagram.com"
+            href="https://www.instagram.com/web.arts.00/"
             target="_blank"
             rel="noopener noreferrer"
           >
@@ -54,7 +47,7 @@ export default function Footer() {
             ></i>
           </a>
           <a
-            href="https://www.linkedin.com"
+            href="https://www.linkedin.com/in/zeiad-salmoun-3774992a2/"
             target="_blank"
             rel="noopener noreferrer"
           >
