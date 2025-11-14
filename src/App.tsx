@@ -6,6 +6,8 @@ import Header from "./components/Header";
 import Hero from "./components/Hero";
 import SelectionSection from "./components/SelectionSection";
 import Pricing from "./components/Pricing";
+import ContactSection from "./components/ContactSection";
+import Footer from "./components/Footer";
 
 function App() {
   return (
@@ -17,6 +19,8 @@ function App() {
       <Computer />
       <SelectionSection />
       <Pricing />
+      <ContactSection />
+      <Footer />
     </>
   );
 }
